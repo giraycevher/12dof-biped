@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+
+*.mp4
+robot_terrain.xml
+*.npz
+main_walk_trace_*
+walk_*.png

@@ -1,0 +1,274 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="go2b">
+  <compiler angle="radian" meshdir="assets/meshes" autolimits="true" inertiafromgeom="auto" />
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10" />
+  <default>
+    <default class="biped">
+      <joint frictionloss="0.05" armature="0.01" damping="0.6" limited="true" />
+      <position kp="50" dampratio="1" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom group="3" type="mesh" contype="1" conaffinity="1" condim="3" friction="1.2 0.05 0.001" solref="0.005 1" rgba="0.9 0.3 0.2 0.35" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
+    <material name="mat_servo" rgba="0.12 0.12 0.14 1" specular="0.2" shininess="0.1" />
+    <material name="mat_horn" rgba="0.66 0.68 0.72 1" specular="0.6" shininess="0.5" />
+    <material name="mat_frame" rgba="0.25 0.27 0.3 1" specular="0.6" shininess="0.5" />
+    <material name="mat_shell" rgba="0.93 0.94 0.95 1" specular="0.2" shininess="0.1" />
+    <material name="mat_accent" rgba="0.04 0.66 0.64 1" specular="0.6" shininess="0.5" />
+    <material name="mat_dark" rgba="0.16 0.17 0.19 1" specular="0.2" shininess="0.1" />
+    <material name="mat_rubber" rgba="0.09 0.09 0.1 1" specular="0.2" shininess="0.1" />
+    <material name="mat_visor" rgba="0.05 0.06 0.08 1" specular="0.6" shininess="0.5" />
+    <material name="mat_battery" rgba="0.2 0.35 0.7 1" specular="0.2" shininess="0.1" />
+    <material name="mat_pcb" rgba="0.1 0.45 0.25 1" specular="0.2" shininess="0.1" />
+    <mesh name="left_hip_yaw_servo" file="left_hip_yaw_servo.stl" />
+    <mesh name="left_hip_yaw_horn" file="left_hip_yaw_horn.stl" />
+    <mesh name="left_hip_yaw_bracket" file="left_hip_yaw_bracket.stl" />
+    <mesh name="left_hip_roll_servo" file="left_hip_roll_servo.stl" />
+    <mesh name="left_hip_roll_horn" file="left_hip_roll_horn.stl" />
+    <mesh name="left_hip_roll_bracket" file="left_hip_roll_bracket.stl" />
+    <mesh name="left_hip_pitch_servo" file="left_hip_pitch_servo.stl" />
+    <mesh name="left_hip_pitch_horn" file="left_hip_pitch_horn.stl" />
+    <mesh name="left_thigh_bracket" file="left_thigh_bracket.stl" />
+    <mesh name="left_thigh_cover" file="left_thigh_cover.stl" />
+    <mesh name="left_hip_cap" file="left_hip_cap.stl" />
+    <mesh name="left_knee_servo" file="left_knee_servo.stl" />
+    <mesh name="left_knee_horn" file="left_knee_horn.stl" />
+    <mesh name="left_ankle_pitch_servo" file="left_ankle_pitch_servo.stl" />
+    <mesh name="left_ankle_pitch_horn" file="left_ankle_pitch_horn.stl" />
+    <mesh name="left_shank_bracket" file="left_shank_bracket.stl" />
+    <mesh name="left_shin_guard" file="left_shin_guard.stl" />
+    <mesh name="left_knee_cap" file="left_knee_cap.stl" />
+    <mesh name="left_ankle_cap" file="left_ankle_cap.stl" />
+    <mesh name="left_ankle_bracket" file="left_ankle_bracket.stl" />
+    <mesh name="left_ankle_roll_servo" file="left_ankle_roll_servo.stl" />
+    <mesh name="left_ankle_roll_horn" file="left_ankle_roll_horn.stl" />
+    <mesh name="left_sole" file="left_sole.stl" />
+    <mesh name="left_toe_cap" file="left_toe_cap.stl" />
+    <mesh name="left_sole_pad_front_out" file="left_sole_pad_front_out.stl" />
+    <mesh name="left_sole_pad_front_in" file="left_sole_pad_front_in.stl" />
+    <mesh name="left_sole_pad_back_out" file="left_sole_pad_back_out.stl" />
+    <mesh name="left_sole_pad_back_in" file="left_sole_pad_back_in.stl" />
+    <mesh name="left_ankle_seat" file="left_ankle_seat.stl" />
+    <mesh name="right_hip_yaw_servo" file="right_hip_yaw_servo.stl" />
+    <mesh name="right_hip_yaw_horn" file="right_hip_yaw_horn.stl" />
+    <mesh name="right_hip_yaw_bracket" file="right_hip_yaw_bracket.stl" />
+    <mesh name="right_hip_roll_servo" file="right_hip_roll_servo.stl" />
+    <mesh name="right_hip_roll_horn" file="right_hip_roll_horn.stl" />
+    <mesh name="right_hip_roll_bracket" file="right_hip_roll_bracket.stl" />
+    <mesh name="right_hip_pitch_servo" file="right_hip_pitch_servo.stl" />
+    <mesh name="right_hip_pitch_horn" file="right_hip_pitch_horn.stl" />
+    <mesh name="right_thigh_bracket" file="right_thigh_bracket.stl" />
+    <mesh name="right_thigh_cover" file="right_thigh_cover.stl" />
+    <mesh name="right_hip_cap" file="right_hip_cap.stl" />
+    <mesh name="right_knee_servo" file="right_knee_servo.stl" />
+    <mesh name="right_knee_horn" file="right_knee_horn.stl" />
+    <mesh name="right_ankle_pitch_servo" file="right_ankle_pitch_servo.stl" />
+    <mesh name="right_ankle_pitch_horn" file="right_ankle_pitch_horn.stl" />
+    <mesh name="right_shank_bracket" file="right_shank_bracket.stl" />
+    <mesh name="right_shin_guard" file="right_shin_guard.stl" />
+    <mesh name="right_knee_cap" file="right_knee_cap.stl" />
+    <mesh name="right_ankle_cap" file="right_ankle_cap.stl" />
+    <mesh name="right_ankle_bracket" file="right_ankle_bracket.stl" />
+    <mesh name="right_ankle_roll_servo" file="right_ankle_roll_servo.stl" />
+    <mesh name="right_ankle_roll_horn" file="right_ankle_roll_horn.stl" />
+    <mesh name="right_sole" file="right_sole.stl" />
+    <mesh name="right_toe_cap" file="right_toe_cap.stl" />
+    <mesh name="right_sole_pad_front_out" file="right_sole_pad_front_out.stl" />
+    <mesh name="right_sole_pad_front_in" file="right_sole_pad_front_in.stl" />
+    <mesh name="right_sole_pad_back_out" file="right_sole_pad_back_out.stl" />
+    <mesh name="right_sole_pad_back_in" file="right_sole_pad_back_in.stl" />
+    <mesh name="right_ankle_seat" file="right_ankle_seat.stl" />
+    <mesh name="pelvis_plate" file="pelvis_plate.stl" />
+    <mesh name="torso_shell" file="torso_shell.stl" />
+    <mesh name="visor" file="visor.stl" />
+    <mesh name="light_strip" file="light_strip.stl" />
+    <mesh name="handle" file="handle.stl" />
+    <mesh name="flank_disc_left" file="flank_disc_left.stl" />
+    <mesh name="flank_disc_right" file="flank_disc_right.stl" />
+    <mesh name="mid_plate" file="mid_plate.stl" />
+    <mesh name="battery" file="battery.stl" />
+    <mesh name="deck_plate" file="deck_plate.stl" />
+    <mesh name="control_board" file="control_board.stl" />
+  </asset>
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" pos="0 0 0" type="plane" material="groundplane" friction="1.2 0.05 0.001" condim="3" />
+    <light pos="0 0 3.5" dir="0 0 -1" directional="true" />
+    <body name="torso" pos="0 0 0.28" childclass="biped">
+      <freejoint name="torso_free" />
+      <inertial pos="-0.005266863 0.06760506 0.0355775" mass="0.517118" fullinertia="0.000384428 0.00145691 0.00128535 -2.54317e-08 -2.42342e-06 -2.3157e-07" />
+      <geom name="left_hip_yaw_servo" class="visual" mesh="left_hip_yaw_servo" material="mat_servo" />
+      <geom name="right_hip_yaw_servo" class="visual" mesh="right_hip_yaw_servo" material="mat_servo" />
+      <geom name="pelvis_plate" class="visual" mesh="pelvis_plate" material="mat_dark" />
+      <geom name="torso_shell" class="visual" mesh="torso_shell" material="mat_shell" />
+      <geom name="visor" class="visual" mesh="visor" material="mat_visor" />
+      <geom name="light_strip" class="visual" mesh="light_strip" material="mat_accent" />
+      <geom name="handle" class="visual" mesh="handle" material="mat_dark" />
+      <geom name="flank_disc_left" class="visual" mesh="flank_disc_left" material="mat_accent" />
+      <geom name="flank_disc_right" class="visual" mesh="flank_disc_right" material="mat_accent" />
+      <geom name="mid_plate" class="visual" mesh="mid_plate" material="mat_dark" />
+      <geom name="battery" class="visual" mesh="battery" material="mat_battery" />
+      <geom name="deck_plate" class="visual" mesh="deck_plate" material="mat_dark" />
+      <geom name="control_board" class="visual" mesh="control_board" material="mat_pcb" />
+      <body name="left_hip_yaw_link" pos="-0.0804341 0.0679133 -0.000988717" quat="1 0 0 0">
+        <joint name="left_hip_yaw" type="hinge" axis="0 0 1" range="-0.6 0.6" />
+        <inertial pos="-9.835737e-20 0.0322592 -0.03334627" mass="0.0825653" fullinertia="4.00847e-05 2.62546e-05 2.59983e-05 2.00398e-23 1.00994e-21 7.90889e-06" />
+        <geom name="left_hip_yaw_horn" class="visual" mesh="left_hip_yaw_horn" material="mat_horn" />
+        <geom name="left_hip_yaw_bracket" class="visual" mesh="left_hip_yaw_bracket" material="mat_frame" />
+        <geom name="left_hip_roll_servo" class="visual" mesh="left_hip_roll_servo" material="mat_servo" />
+        <body name="left_hip_roll_link" pos="0 0.0240365 -0.0492" quat="0.5 0.5 0.5 -0.5">
+          <joint name="left_hip_roll" type="hinge" axis="0 0 1" range="-0.8 0.8" />
+          <inertial pos="0.01033319 -4.385758e-05 0.02172053" mass="0.0691387" fullinertia="1.12518e-05 1.70222e-05 1.80126e-05 -3.12987e-08 -7.85692e-07 8.46322e-09" />
+          <geom name="left_hip_roll_horn" class="visual" mesh="left_hip_roll_horn" material="mat_horn" />
+          <geom name="left_hip_roll_bracket" class="visual" mesh="left_hip_roll_bracket" material="mat_frame" />
+          <geom name="left_hip_pitch_servo" class="visual" mesh="left_hip_pitch_servo" material="mat_servo" />
+          <body name="left_thigh" pos="1.35932e-05 0.0181133 0.0245116" quat="0.707107 0.707107 0 0">
+            <joint name="left_hip_pitch" type="hinge" axis="0 0 1" range="-1 1.8" />
+            <inertial pos="0.05645751 0.001163442 0.01990986" mass="0.0921399" fullinertia="2.54325e-05 0.000100392 8.91542e-05 -2.43601e-09 7.176e-06 2.27532e-08" />
+            <geom name="left_hip_pitch_horn" class="visual" mesh="left_hip_pitch_horn" material="mat_horn" />
+            <geom name="left_thigh_bracket" class="visual" mesh="left_thigh_bracket" material="mat_frame" />
+            <geom name="left_thigh_cover" class="visual" mesh="left_thigh_cover" material="mat_shell" />
+            <geom name="left_hip_cap" class="visual" mesh="left_hip_cap" material="mat_accent" />
+            <geom name="left_knee_servo" class="visual" mesh="left_knee_servo" material="mat_servo" />
+            <body name="left_shank" pos="0.0864 0 0.03655" quat="0 0 1 0">
+              <joint name="left_knee" type="hinge" axis="0 0 1" range="-0.05 2.3" />
+              <inertial pos="-0.04478235 0.001432741 0.0129865" mass="0.0518006" fullinertia="2.40483e-05 8.18601e-05 6.62629e-05 1.051e-07 1.11369e-07 -2.89532e-07" />
+              <geom name="left_knee_horn" class="visual" mesh="left_knee_horn" material="mat_horn" />
+              <geom name="left_ankle_pitch_horn" class="visual" mesh="left_ankle_pitch_horn" material="mat_horn" />
+              <geom name="left_shank_bracket" class="visual" mesh="left_shank_bracket" material="mat_frame" />
+              <geom name="left_shin_guard" class="visual" mesh="left_shin_guard" material="mat_shell" />
+              <geom name="left_knee_cap" class="visual" mesh="left_knee_cap" material="mat_accent" />
+              <geom name="left_ankle_cap" class="visual" mesh="left_ankle_cap" material="mat_accent" />
+              <body name="left_ankle_link" pos="-0.0884 0 0" quat="0 1 3.0135e-08 0">
+                <joint name="left_ankle_pitch" type="hinge" axis="0 0 1" range="-0.95 1.5" />
+                <inertial pos="0.01031422 0.002791066 -0.01833139" mass="0.0691387" fullinertia="1.12526e-05 1.80133e-05 1.70222e-05 7.85691e-07 4.69935e-08 -4.20841e-08" />
+                <geom name="left_ankle_pitch_servo" class="visual" mesh="left_ankle_pitch_servo" material="mat_servo" />
+                <geom name="left_ankle_bracket" class="visual" mesh="left_ankle_bracket" material="mat_frame" />
+                <geom name="left_ankle_roll_horn" class="visual" mesh="left_ankle_roll_horn" material="mat_horn" />
+                <body name="left_foot" pos="-1.35932e-05 0.0245116 -0.0181133" quat="0.707107 -0.707107 0 0">
+                  <joint name="left_ankle_roll" type="hinge" axis="0 0 1" range="-0.8 0.8" />
+                  <inertial pos="-0.02457411 -0.0001930373 0.005459134" mass="0.0874761" fullinertia="6.54941e-05 8.84169e-05 5.85159e-05 -4.99999e-07 -1.91176e-05 -4.72318e-07" />
+                  <geom name="left_ankle_roll_servo" class="visual" mesh="left_ankle_roll_servo" material="mat_servo" />
+                  <geom name="left_sole" class="visual" mesh="left_sole" material="mat_dark" />
+                  <geom name="left_toe_cap" class="visual" mesh="left_toe_cap" material="mat_accent" />
+                  <geom name="left_sole_pad_front_out" class="visual" mesh="left_sole_pad_front_out" material="mat_rubber" />
+                  <geom name="left_sole_pad_front_out_col" class="collision" mesh="left_sole_pad_front_out" />
+                  <geom name="left_sole_pad_front_in" class="visual" mesh="left_sole_pad_front_in" material="mat_rubber" />
+                  <geom name="left_sole_pad_front_in_col" class="collision" mesh="left_sole_pad_front_in" />
+                  <geom name="left_sole_pad_back_out" class="visual" mesh="left_sole_pad_back_out" material="mat_rubber" />
+                  <geom name="left_sole_pad_back_out_col" class="collision" mesh="left_sole_pad_back_out" />
+                  <geom name="left_sole_pad_back_in" class="visual" mesh="left_sole_pad_back_in" material="mat_rubber" />
+                  <geom name="left_sole_pad_back_in_col" class="collision" mesh="left_sole_pad_back_in" />
+                  <geom name="left_ankle_seat" class="visual" mesh="left_ankle_seat" material="mat_dark" />
+                  <site name="left_foot_site" type="box" pos="-0.053184 3.8806e-18 -0.022512" size="0.0075 0.046 0.055" rgba="1 0 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_yaw_link" pos="0.0695659 0.0679133 -0.000988717" quat="1 0 0 0">
+        <joint name="right_hip_yaw" type="hinge" axis="0 0 1" range="-0.6 0.6" />
+        <inertial pos="-4.412453e-18 0.0322592 -0.03334627" mass="0.0825653" fullinertia="4.00847e-05 2.62546e-05 2.59983e-05 8.98749e-22 2.41917e-22 7.90889e-06" />
+        <geom name="right_hip_yaw_horn" class="visual" mesh="right_hip_yaw_horn" material="mat_horn" />
+        <geom name="right_hip_yaw_bracket" class="visual" mesh="right_hip_yaw_bracket" material="mat_frame" />
+        <geom name="right_hip_roll_servo" class="visual" mesh="right_hip_roll_servo" material="mat_servo" />
+        <body name="right_hip_roll_link" pos="0 0.0240365 -0.0492" quat="0.5 0.5 0.5 -0.5">
+          <joint name="right_hip_roll" type="hinge" axis="0 0 1" range="-0.8 0.8" />
+          <inertial pos="0.01033319 4.385758e-05 0.02172053" mass="0.0691387" fullinertia="1.12518e-05 1.70222e-05 1.80126e-05 3.12987e-08 -7.85692e-07 -8.46322e-09" />
+          <geom name="right_hip_roll_horn" class="visual" mesh="right_hip_roll_horn" material="mat_horn" />
+          <geom name="right_hip_roll_bracket" class="visual" mesh="right_hip_roll_bracket" material="mat_frame" />
+          <geom name="right_hip_pitch_servo" class="visual" mesh="right_hip_pitch_servo" material="mat_servo" />
+          <body name="right_thigh" pos="1.35932e-05 0.0181133 0.0245116" quat="0.707107 0.707107 0 0">
+            <joint name="right_hip_pitch" type="hinge" axis="0 0 1" range="-1 1.8" />
+            <inertial pos="0.05645751 0.001163442 0.01631674" mass="0.0921399" fullinertia="2.54325e-05 0.000100392 8.91542e-05 -2.43601e-09 -7.176e-06 -2.27532e-08" />
+            <geom name="right_hip_pitch_horn" class="visual" mesh="right_hip_pitch_horn" material="mat_horn" />
+            <geom name="right_thigh_bracket" class="visual" mesh="right_thigh_bracket" material="mat_frame" />
+            <geom name="right_thigh_cover" class="visual" mesh="right_thigh_cover" material="mat_shell" />
+            <geom name="right_hip_cap" class="visual" mesh="right_hip_cap" material="mat_accent" />
+            <geom name="right_knee_servo" class="visual" mesh="right_knee_servo" material="mat_servo" />
+            <body name="right_shank" pos="0.0864 0 0.03655" quat="0 0 1 0">
+              <joint name="right_knee" type="hinge" axis="0 0 1" range="-0.05 2.3" />
+              <inertial pos="-0.04478235 0.001432741 0.0238869" mass="0.0518006" fullinertia="2.40483e-05 8.18601e-05 6.62629e-05 1.051e-07 -1.11369e-07 2.89532e-07" />
+              <geom name="right_knee_horn" class="visual" mesh="right_knee_horn" material="mat_horn" />
+              <geom name="right_ankle_pitch_horn" class="visual" mesh="right_ankle_pitch_horn" material="mat_horn" />
+              <geom name="right_shank_bracket" class="visual" mesh="right_shank_bracket" material="mat_frame" />
+              <geom name="right_shin_guard" class="visual" mesh="right_shin_guard" material="mat_shell" />
+              <geom name="right_knee_cap" class="visual" mesh="right_knee_cap" material="mat_accent" />
+              <geom name="right_ankle_cap" class="visual" mesh="right_ankle_cap" material="mat_accent" />
+              <body name="right_ankle_link" pos="-0.0884 0 0" quat="0 1 3.0135e-08 0">
+                <joint name="right_ankle_pitch" type="hinge" axis="0 0 1" range="-0.95 1.5" />
+                <inertial pos="0.01031422 0.002791066 -0.0184191" mass="0.0691387" fullinertia="1.12533e-05 1.80141e-05 1.70222e-05 7.85691e-07 -1.56038e-08 -5.90105e-08" />
+                <geom name="right_ankle_pitch_servo" class="visual" mesh="right_ankle_pitch_servo" material="mat_servo" />
+                <geom name="right_ankle_bracket" class="visual" mesh="right_ankle_bracket" material="mat_frame" />
+                <geom name="right_ankle_roll_horn" class="visual" mesh="right_ankle_roll_horn" material="mat_horn" />
+                <body name="right_foot" pos="-1.35932e-05 0.0245116 -0.0181133" quat="0.707107 -0.707107 0 0">
+                  <joint name="right_ankle_roll" type="hinge" axis="0 0 1" range="-0.8 0.8" />
+                  <inertial pos="-0.02457411 0.0001930373 0.005459134" mass="0.0874761" fullinertia="6.54941e-05 8.84169e-05 5.85159e-05 4.99999e-07 -1.91176e-05 4.72318e-07" />
+                  <geom name="right_ankle_roll_servo" class="visual" mesh="right_ankle_roll_servo" material="mat_servo" />
+                  <geom name="right_sole" class="visual" mesh="right_sole" material="mat_dark" />
+                  <geom name="right_toe_cap" class="visual" mesh="right_toe_cap" material="mat_accent" />
+                  <geom name="right_sole_pad_front_out" class="visual" mesh="right_sole_pad_front_out" material="mat_rubber" />
+                  <geom name="right_sole_pad_front_out_col" class="collision" mesh="right_sole_pad_front_out" />
+                  <geom name="right_sole_pad_front_in" class="visual" mesh="right_sole_pad_front_in" material="mat_rubber" />
+                  <geom name="right_sole_pad_front_in_col" class="collision" mesh="right_sole_pad_front_in" />
+                  <geom name="right_sole_pad_back_out" class="visual" mesh="right_sole_pad_back_out" material="mat_rubber" />
+                  <geom name="right_sole_pad_back_out_col" class="collision" mesh="right_sole_pad_back_out" />
+                  <geom name="right_sole_pad_back_in" class="visual" mesh="right_sole_pad_back_in" material="mat_rubber" />
+                  <geom name="right_sole_pad_back_in_col" class="collision" mesh="right_sole_pad_back_in" />
+                  <geom name="right_ankle_seat" class="visual" mesh="right_ankle_seat" material="mat_dark" />
+                  <site name="right_foot_site" type="box" pos="-0.053184 3.8806e-18 -0.022512" size="0.0075 0.046 0.055" rgba="1 0 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="imu_site" pos="0 0 0" size="0.01" rgba="0 1 0 0.5" />
+      <!-- Massless hit box around the torso: collides ONLY with the push ball (contype/conaffinity bit 2), never with the feet or the floor. -->
+      <geom name="torso_hitbox" type="box" pos="-0.0054341 0.068 0.03425" size="0.098 0.034 0.04175" contype="2" conaffinity="2" group="3" rgba="0.2 0.6 1 0.25" />
+    </body>
+    <body name="push_ball" pos="8 8 0.03">
+      <freejoint name="push_ball_free" />
+      <geom name="push_ball_geom" type="sphere" size="0.025" density="3000" rgba="0.95 0.25 0.15 1" condim="3" contype="3" conaffinity="3" />
+    </body>
+  </worldbody>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+    <global azimuth="160" elevation="-20" offwidth="1920" offheight="1080" />
+    <quality shadowsize="4096" offsamples="8" />
+  </visual>
+  <actuator>
+    <position name="left_hip_yaw" joint="left_hip_yaw" kp="80" kv="4" ctrllimited="true" ctrlrange="-0.6 0.6" forcelimited="true" forcerange="-8 8" />
+    <position name="left_hip_roll" joint="left_hip_roll" kp="150" kv="6" ctrllimited="true" ctrlrange="-0.8 0.8" forcelimited="true" forcerange="-12 12" />
+    <position name="left_hip_pitch" joint="left_hip_pitch" kp="200" kv="8" ctrllimited="true" ctrlrange="-1 1.8" forcelimited="true" forcerange="-15 15" />
+    <position name="left_knee" joint="left_knee" kp="200" kv="8" ctrllimited="true" ctrlrange="-0.05 2.3" forcelimited="true" forcerange="-15 15" />
+    <position name="left_ankle_pitch" joint="left_ankle_pitch" kp="150" kv="6" ctrllimited="true" ctrlrange="-0.95 1.5" forcelimited="true" forcerange="-12 12" />
+    <position name="left_ankle_roll" joint="left_ankle_roll" kp="100" kv="5" ctrllimited="true" ctrlrange="-0.8 0.8" forcelimited="true" forcerange="-10 10" />
+    <position name="right_hip_yaw" joint="right_hip_yaw" kp="80" kv="4" ctrllimited="true" ctrlrange="-0.6 0.6" forcelimited="true" forcerange="-8 8" />
+    <position name="right_hip_roll" joint="right_hip_roll" kp="150" kv="6" ctrllimited="true" ctrlrange="-0.8 0.8" forcelimited="true" forcerange="-12 12" />
+    <position name="right_hip_pitch" joint="right_hip_pitch" kp="200" kv="8" ctrllimited="true" ctrlrange="-1 1.8" forcelimited="true" forcerange="-15 15" />
+    <position name="right_knee" joint="right_knee" kp="200" kv="8" ctrllimited="true" ctrlrange="-0.05 2.3" forcelimited="true" forcerange="-15 15" />
+    <position name="right_ankle_pitch" joint="right_ankle_pitch" kp="150" kv="6" ctrllimited="true" ctrlrange="-0.95 1.5" forcelimited="true" forcerange="-12 12" />
+    <position name="right_ankle_roll" joint="right_ankle_roll" kp="100" kv="5" ctrllimited="true" ctrlrange="-0.8 0.8" forcelimited="true" forcerange="-10 10" />
+  </actuator>
+  <sensor>
+    <framepos name="com_pos" objtype="site" objname="imu_site" />
+    <framequat name="torso_quat" objtype="site" objname="imu_site" />
+    <framelinvel name="com_vel" objtype="site" objname="imu_site" />
+    <touch name="touch_left" site="left_foot_site" />
+    <touch name="touch_right" site="right_foot_site" />
+  </sensor>
+  <contact>
+    <exclude body1="torso" body2="left_foot" />
+    <exclude body1="torso" body2="right_foot" />
+  </contact>
+</mujoco>
