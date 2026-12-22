@@ -1,9 +1,38 @@
 # GO2B: 12-DoF Bipedal Robot
 
-MuJoCo simulation of our 12-DoF biped (TOBB ETÜ). Work in progress.
+GO2B is a 12-DoF biped robot we built at TOBB ETÜ. This repo has the simulation and the walking controllers, in Python with [MuJoCo](https://mujoco.org/).
 
-![model](assets/model_views.png)
+**Everything here is simulation.** The robot was built, but the controllers in this repo have not been tested on the real robot yet. No physical test results are included.
 
-| walking | side push |
+| Walking (ZMP preview + IK) | 15 N side push, DCM on |
 | :---: | :---: |
-| ![walk](assets/ik_walk.gif) | ![push](assets/ik_push.gif) |
+| ![Walking](assets/ik_walk.gif) | ![Push recovery](assets/ik_push.gif) |
+
+## Run
+
+```bash
+git clone https://github.com/giraycevher/12dof-biped.git
+cd 12dof-biped
+pip install -r requirements.txt
+python main_walk.py
+```
+
+```bash
+python main_walk.py --push 15 --push-axis lat     # side push at t = 6 s
+python main_walk.py --push 15 --no-dcm            # same push, no foot correction
+python main_walk.py --headless --record walk.mp4
+```
+
+Settings are in `params.py`.
+
+## How it works
+
+The robot is a linear inverted pendulum, $\ddot x = \omega^2(x - p)$ with $\omega = \sqrt{g/z_c}$. Preview control plans the CoM so the ZMP $p$ follows the footsteps. When the robot is pushed, the capture point $\xi = x + \dot x/\omega$ moves, and DCM shifts the next footstep toward it. IK turns the CoM and foot targets into joint angles.
+
+| 15 N side push, DCM on |
+| :---: |
+| ![15 N push](assets/result2.png) |
+
+## License
+
+[MIT](LICENSE)
