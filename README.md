@@ -1,5 +1,7 @@
 # GO2B: 12-DoF Bipedal Robot
 
+![GO2B walking](assets/walk_hero.gif)
+
 GO2B is a 12-DoF biped robot we built at TOBB ETÜ. This repo has the simulation and the walking controllers, in Python with [MuJoCo](https://mujoco.org/).
 
 **Everything here is simulation.** The robot was built, but the controllers in this repo have not been tested on the real robot yet. No physical test results are included.
